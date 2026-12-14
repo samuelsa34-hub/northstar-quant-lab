@@ -50,7 +50,7 @@ python -m pytest -q
 python -m research_math.gui
 ```
 
-All examples use synthetic data. The research extension is not a calibrated dealer pricer, proven alpha strategy or live trading engine. Earlier separately delivered v0.2 files are not claimed to be included in this repository.
+All examples use synthetic data. The research extension is not a calibrated dealer pricer, proven alpha strategy or live trading engine. The v0.2 Python desktop source is integrated as a separate quantlab package; previously delivered PDF/PPTX binaries are not copied byte-for-byte.
 
 ## Extension intégrée — V0.2 à V0.6 et préflight V1.0
 
@@ -70,3 +70,36 @@ pytest -q
 ```
 
 [Guide multi-actifs/options](docs/05-multiasset-options.md) · [Guide recherche/agents/risque](docs/06-research-agents-risk.md) · [Runbook paper](docs/07-paper-production-runbook.md). Aucun test réel de broker ou de LLM; pas de données de marché sous licence ni de certification prop firm. Le code est un prototype pédagogique, non un système de production.
+
+
+## Desktop Quant Lab — v0.2 source integration
+
+**Samuel Saint-Aimé · Independent research portfolio**
+
+The original multi-asset desktop package is now available alongside the `northstar` and `research_math` packages.
+
+```bash
+pip install -e '.[test]'
+python main.py
+python -m quantlab list
+python -m quantlab course 'Pairs trading'
+python -m quantlab course 'Black-76'
+python -m quantlab backtest 'Price momentum'
+python research_all.py --output outputs/desktop
+python examples/derivatives_demo.py
+python -m research_math.run --output outputs/math.json
+```
+
+- [Desktop lab and methodology](docs/DESKTOP_LAB.md)
+- [24 signal lessons and 25 option structures](quantlab/courses.py)
+- [13 advanced derivatives lessons](quantlab/hull_lessons.py)
+- [Pricing modules](quantlab/pricing)
+- [Strategy modules](quantlab/strategies)
+- [GitHub profile template](docs/GITHUB_PROFILE.md)
+- [Numerical research results](docs/NUMERICAL_RESULTS.md)
+
+The 62 lessons are available through the desktop menu or command line. The price panel is synthetic by default. The separate `northstar` package uses OHLCV data; `quantlab` uses adjusted closing price panels. These simulators have different timing assumptions and must not be conflated.
+
+Generate the Markdown/PDF curriculum and an 11-slide presentation using `pip install -r requirements-desktop.txt` then `python scripts/build_quantlab_docs.py`. The dedicated GitHub Actions workflow generates downloadable study materials and synthetic research outputs.
+
+No copyrighted book PDFs, commercial market data, credentials or account information are included. No live orders or claims of investment profitability.
