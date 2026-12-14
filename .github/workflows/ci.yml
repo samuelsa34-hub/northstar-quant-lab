@@ -19,10 +19,13 @@ jobs:
           done
       - run: python examples/full_pipeline.py > outputs/full_pipeline.json
       - run: python -m northstar.multiagent run --out outputs/agent_report.json
+      - run: python -m northstar.multiagent.dashboard --report outputs/agent_report.json --out outputs/agents.html
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-backtests
-          path: outputs/*.json
+          path: |
+            outputs/*.json
+            outputs/agents.html
           if-no-files-found: error
   documentation:
     runs-on: ubuntu-latest
