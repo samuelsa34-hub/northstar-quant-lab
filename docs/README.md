@@ -8,3 +8,7 @@
 - [Roadmap](roadmap.md)
 
 Les documents initiaux sont générés en PDF/PPTX par scripts/build_docs.py et déposés dans les artefacts CI. Les volumes 5 et 6 sont actuellement en Markdown. Aucun résultat de marché vérifié.
+
+- [Manuel paper et préparation production](07-paper-production-runbook.md)
+- [Mathématiques avancées](ADVANCED_MATH.md)
+- [Protocole recherche](RESEARCH_PROTOCOL.md)

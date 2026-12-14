@@ -51,3 +51,22 @@ python -m research_math.gui
 ```
 
 All examples use synthetic data. The research extension is not a calibrated dealer pricer, proven alpha strategy or live trading engine. Earlier separately delivered v0.2 files are not claimed to be included in this repository.
+
+## Extension intégrée — V0.2 à V0.6 et préflight V1.0
+
+| Module | Contenu |
+|---|---|
+| [portfolio](northstar/portfolio.py) | Multi-actifs, momentum transversal et benchmark |
+| [option_chain](northstar/option_chain.py) / [option_replay](northstar/option_replay.py) | IV et replay de verticals européens |
+| [research](northstar/research.py) | Nested validation, stress, covariance et allocation |
+| [orchestrator](northstar/orchestrator.py) | 8 revues IA, contrats JSON, timeout et abstention |
+| [propfirm](northstar/propfirm.py) / [ledger](northstar/ledger.py) | Règles illustratives et paper SQLite durable |
+| [paper_adapter](northstar/paper_adapter.py) | Connecteur Alpaca paper uniquement, tests mockés |
+| [readiness](northstar/readiness.py) | Préflight documentaire, aucun live |
+
+```bash
+python examples/full_pipeline.py
+pytest -q
+```
+
+[Guide multi-actifs/options](docs/05-multiasset-options.md) · [Guide recherche/agents/risque](docs/06-research-agents-risk.md) · [Runbook paper](docs/07-paper-production-runbook.md). Aucun test réel de broker ou de LLM; pas de données de marché sous licence ni de certification prop firm. Le code est un prototype pédagogique, non un système de production.
