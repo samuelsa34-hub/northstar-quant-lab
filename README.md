@@ -31,3 +31,23 @@ Données point-in-time → hypothèse enregistrée → signal causal → simulat
 
 ## Documentation
 Voir `docs/` et `agents/README.md`. Les exemples n'impliquent aucune performance attendue, les pertes réelles peuvent dépasser les limites simulées. Vérifier les règles de la prop firm choisie; aucun challenge spécifique n'est configuré.
+
+
+## Advanced Mathematical Finance — research extension v0.3
+
+**Samuel Saint-Aimé · Independent research portfolio**
+
+Eight original educational research modules: martingale optimal transport, fractional Brownian roughness, path signatures, Hawkes point processes, optimal execution, inventory-aware market making, random matrix covariance cleaning and variance swap replication.
+
+- [Mathematical research notes and academic references](docs/ADVANCED_MATH.md)
+- [Research protocol and advanced roadmap](docs/RESEARCH_PROTOCOL.md)
+- [Author](docs/AUTHOR.md)
+
+```bash
+pip install -e '.[test]'
+python -m research_math.run --output research_results.json
+python -m pytest -q
+python -m research_math.gui
+```
+
+All examples use synthetic data. The research extension is not a calibrated dealer pricer, proven alpha strategy or live trading engine. Earlier separately delivered v0.2 files are not claimed to be included in this repository.
