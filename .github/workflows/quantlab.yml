@@ -1,0 +1,31 @@
+name: Desktop Quant Lab and mathematical research
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[test]'
+      - run: python -m pip install reportlab python-pptx
+      - run: python -m compileall -q quantlab research_math
+      - run: python -m pytest -q tests/test_lab.py tests/test_hull.py tests/test_research_math.py
+      - run: |
+          mkdir -p outputs
+          python research_all.py --output outputs/desktop
+          python -m research_math.run --output outputs/math.json
+          python examples/derivatives_demo.py > outputs/derivatives.txt
+          python scripts/build_quantlab_docs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: northstar-desktop-research-and-courses
+          path: |
+            outputs/desktop/
+            outputs/math.json
+            outputs/derivatives.txt
+            outputs/docs/Northstar_*
+          if-no-files-found: error
