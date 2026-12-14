@@ -12,3 +12,5 @@ Les documents initiaux sont générés en PDF/PPTX par scripts/build_docs.py et 
 - [Manuel paper et préparation production](07-paper-production-runbook.md)
 - [Mathématiques avancées](ADVANCED_MATH.md)
 - [Protocole recherche](RESEARCH_PROTOCOL.md)
+
+- [Guide multi-agents de A à Z](08-multiagent-master-guide.md)

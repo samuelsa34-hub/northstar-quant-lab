@@ -1,0 +1,26 @@
+{
+  "research": {
+    "provider": "mock"
+  },
+  "equity": {
+    "provider": "mock"
+  },
+  "options": {
+    "provider": "mock"
+  },
+  "backtest": {
+    "provider": "mock"
+  },
+  "portfolio": {
+    "provider": "mock"
+  },
+  "execution": {
+    "provider": "mock"
+  },
+  "risk": {
+    "provider": "mock"
+  },
+  "audit": {
+    "provider": "mock"
+  }
+}

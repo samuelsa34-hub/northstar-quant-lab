@@ -1,0 +1,26 @@
+{
+  "research": {
+    "provider": "openai"
+  },
+  "equity": {
+    "provider": "openai"
+  },
+  "options": {
+    "provider": "anthropic"
+  },
+  "backtest": {
+    "provider": "openai"
+  },
+  "portfolio": {
+    "provider": "openai"
+  },
+  "execution": {
+    "provider": "openai"
+  },
+  "risk": {
+    "provider": "anthropic"
+  },
+  "audit": {
+    "provider": "anthropic"
+  }
+}

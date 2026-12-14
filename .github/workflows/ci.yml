@@ -18,6 +18,7 @@ jobs:
             python examples/demo.py --strategy "$strategy" > "outputs/$strategy.json"
           done
       - run: python examples/full_pipeline.py > outputs/full_pipeline.json
+      - run: python -m northstar.multiagent run --out outputs/agent_report.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-backtests

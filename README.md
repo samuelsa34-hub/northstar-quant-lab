@@ -103,3 +103,12 @@ The 62 lessons are available through the desktop menu or command line. The price
 Generate the Markdown/PDF curriculum and an 11-slide presentation using `pip install -r requirements-desktop.txt` then `python scripts/build_quantlab_docs.py`. The dedicated GitHub Actions workflow generates downloadable study materials and synthetic research outputs.
 
 No copyrighted book PDFs, commercial market data, credentials or account information are included. No live orders or claims of investment profitability.
+
+## Multi-Agent Desk — orchestration hybride
+
+```bash
+python -m northstar.multiagent run --out outputs/agent_report.json
+python -m northstar.multiagent list
+pytest -q
+```
+Démonstration sans clé, huit rôles dans un DAG, mémoire SQLite et blocage par défaut. Pour OpenAI/Claude, voir [le guide A à Z](docs/08-multiagent-master-guide.md) et les [configurations](configs/). Les SDK sont optionnels et testés avec des doubles; aucun appel réel ni ordre autorisé.
