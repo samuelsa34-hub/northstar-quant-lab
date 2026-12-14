@@ -1,9 +1,10 @@
 # Centre de formation NORTHSTAR
-
-- [Volume 1 — Architecture](01-architecture.md)
-- [Volume 2 — Recherche quantitative](02-research.md)
-- [Volume 3 — Agents IA et exploitation](03-agents-live.md)
-- [Présentation — 20 sections](04-presentation.md)
+- [Architecture](01-architecture.md)
+- [Recherche quantitative](02-research.md)
+- [Agents et exploitation](03-agents-live.md)
+- [Présentation](04-presentation.md)
+- [Multi-actifs et options](05-multiasset-options.md)
+- [Validation, agents, risque et production](06-research-agents-risk.md)
 - [Roadmap](roadmap.md)
 
-Le script scripts/build_docs.py reconstruit des éditions PDF et PowerPoint à partir de ces sources Markdown, dans outputs/docs/ (ignoré par Git). Installer reportlab et python-pptx avant de l'exécuter. Les éditions générées peuvent différer visuellement des PDF initiaux. Aucun fichier ne contient des résultats de marché vérifiés.
+Les documents initiaux sont générés en PDF/PPTX par scripts/build_docs.py et déposés dans les artefacts CI. Les volumes 5 et 6 sont actuellement en Markdown. Aucun résultat de marché vérifié.
