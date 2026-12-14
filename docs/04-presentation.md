@@ -60,3 +60,33 @@ Equity multi-actifs → options → validation → agents → paper → revue pr
 
 ## 20 — Démarrage
 pip install -e '.[test]' ; pytest -q ; python examples/demo.py
+
+## 21 — Multi-asset
+Panel open/close, éligibilité point-in-time fournie, momentum transversal et benchmark équipondéré.
+
+## 22 — Options replay
+Quotes horodatées, IV par bissection, vertical débiteur européen, entrée et sortie conservatrices.
+
+## 23 — Recherche imbriquée
+Sélection sur folds internes ; test externe indépendant, gaps de purge, sensibilité aux coûts.
+
+## 24 — Allocation quantitative
+Covariance régularisée et pondération inverse-volatilité. Pas de garantie de diversification future.
+
+## 25 — Agents structurés
+Huit revues consultatives, JSON strict, budget par nombre d'appels et timeout. Toute abstention bloque la promotion.
+
+## 26 — Prop firm
+Fuseau, perte journalière, trailing ou statique, exposition maximale. Règles illustratives, non certifiées.
+
+## 27 — Registre durable
+SQLite, ordres idempotents, contrôle cash, quotes périmées, rapprochement et arrêt persistant.
+
+## 28 — Paper externe
+Adaptateur Alpaca paper uniquement ; ordre limite manuel. Tests simulés, aucun appel externe réalisé.
+
+## 29 — Démonstration intégrée
+Trois actifs synthétiques, faux reviewers, fill local indépendant, contrôle préalable incomplet.
+
+## 30 — Production
+Données réelles, contrats, sécurité et essai externe restent à valider. Live désactivé.

@@ -36,7 +36,7 @@ def make_pdf(path, page_size=A4):
             if line.strip():
                 story.append(para(line))
     SimpleDocTemplate(str(out/(path.stem+'.pdf')),pagesize=page_size).build(story,onFirstPage=footer,onLaterPages=footer)
-for name in ['01-architecture','02-research','03-agents-live']:
+for name in ['01-architecture','02-research','03-agents-live','05-multiasset-options','06-research-agents-risk','07-paper-production-runbook']:
     make_pdf(root/'docs'/f'{name}.md')
 deck=root/'docs'/'04-presentation.md'
 _, chapters=parse(deck)
