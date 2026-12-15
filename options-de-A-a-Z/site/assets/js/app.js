@@ -10,12 +10,14 @@
     desk: { title: "Book et risk management", intro: "Compose ton book d'options et stresse-le.", widgets: [["book-risk", {}], ["varswap-lab", {}]] },
   };
   const nav = document.getElementById("nav"), main = document.getElementById("main");
+  const hid = (p) => "m-" + p.slug.replace(/_/g, "-");
+  const byHid = Object.fromEntries(pages.map((p) => [hid(p), p]));
   const label = (p) => p.title.replace(/^Module \d+ — /, "");
   function buildNav() {
-    let html = `<a href="#/" data-k="home">Accueil</a><div class="nav-sec">Laboratoires</div>`;
-    for (const [k, v] of Object.entries(LABS)) html += `<a href="#/lab/${k}" data-k="lab/${k}">${v.title}</a>`;
+    let html = `<a href="#accueil" data-k="home">Accueil</a><div class="nav-sec">Laboratoires</div>`;
+    for (const [k, v] of Object.entries(LABS)) html += `<a href="#lab-${k}" data-k="lab-${k}">${v.title}</a>`;
     html += `<div class="nav-sec">Le cours</div>`;
-    pages.forEach((p) => { const n = (p.slug.match(/^(\d+)/) || [, ""])[1]; html += `<a href="#/m/${p.slug}" data-k="m/${p.slug}"><span class="num">${n || "★"}</span>${label(p)}</a>`; });
+    pages.forEach((p) => { const n = (p.slug.match(/^(\d+)/) || [, ""])[1]; html += `<a href="#${hid(p)}" data-k="${hid(p)}"><span class="num">${n || "★"}</span>${label(p)}</a>`; });
     html += `<div class="nav-sec">Ressources</div><a href="https://github.com/samuelsa34-hub/northstar-quant-lab/tree/main/options-de-A-a-Z" target="_blank" rel="noopener">Code Python (GitHub)</a><a href="https://github.com/samuelsa34-hub/northstar-quant-lab/raw/main/options-de-A-a-Z/pdf/Options_de_A_a_Z.pdf" target="_blank" rel="noopener">PDF du cours</a><a href="https://github.com/samuelsa34-hub/northstar-quant-lab/raw/main/options-de-A-a-Z/slides/Options_de_A_a_Z.pptx" target="_blank" rel="noopener">Slides PowerPoint</a>`;
     nav.innerHTML = html;
   }
@@ -33,21 +35,22 @@
   }
   const mnt = (n, o) => `<div class="wmount" data-w="${n}" data-o='${JSON.stringify(o).replace(/'/g, "&#39;")}'></div>`;
   function home() {
-    const cards = pages.map((p) => `<a class="card" href="#/m/${p.slug}"><span class="num">${(p.slug.match(/^(\d+)/) || [, "★"])[1]}</span><b>${label(p)}</b><span class="cnt">${(p.html.match(/class="wmount"/g) || []).length} labo(s) interactif(s)</span></a>`).join("");
+    const cards = pages.map((p) => `<a class="card" href="#${hid(p)}"><span class="num">${(p.slug.match(/^(\d+)/) || [, "★"])[1]}</span><b>${label(p)}</b><span class="cnt">${(p.html.match(/class="wmount"/g) || []).length} labo(s) interactif(s)</span></a>`).join("");
     return `<section class="hero"><div class="kicker">Cours interactif · Samuel SAINT-AIMÉ</div><h1>Options de A à Z</h1>
       <p>Devenir très bon en options, comme un trader. Chaque formule se calcule avec tes chiffres, chaque graphique réagit, chaque étude de cas se rejoue : <b>change les taux, la vol, le spot ou la maturité et regarde ton option réagir</b>.</p>
-      <div class="hero-links"><a class="btn" href="#/lab/labo">Labo de scénarios</a><a class="btn" href="#/lab/strategies">Stratégies</a><a class="btn" href="#/lab/couverture">Delta-hedging</a><a class="btn" href="#/m/11_etudes_de_cas">Études de cas</a></div></section>
+      <div class="hero-links"><a class="btn" href="#lab-labo">Labo de scénarios</a><a class="btn" href="#lab-strategies">Stratégies</a><a class="btn" href="#lab-couverture">Delta-hedging</a><a class="btn" href="#m-11-etudes-de-cas">Études de cas</a></div></section>
       <h2>Essaie tout de suite : « les taux montent de 5 points, que devient mon option ? »</h2>${mnt("scenario-lab", { qty: 100 })}
       <h2>Les modules</h2><div class="cards">${cards}</div>`;
   }
   function route() {
-    const hsh = location.hash.replace(/^#\/?/, "");
+    const hsh = decodeURIComponent(location.hash.replace(/^#\/?/, "")).replace(/^m\//, "m-").replace(/^lab\//, "lab-");
     let html = "", key = "home", idx = -1;
-    if (hsh.startsWith("m/") && bySlug[hsh.slice(2)]) {
-      key = hsh; const p = bySlug[hsh.slice(2)]; idx = pages.indexOf(p);
+    const pg = byHid[hsh] || byHid["m-" + hsh.replace(/^m-/, "").replace(/_/g, "-")];
+    if (pg && hsh.startsWith("m")) {
+      key = hid(pg); idx = pages.indexOf(pg);
       const prev = pages[idx - 1], next = pages[idx + 1];
-      html = `<article class="doc">${p.html}</article><div class="pager">${prev ? `<a href="#/m/${prev.slug}">← ${label(prev)}</a>` : "<span></span>"}${next ? `<a href="#/m/${next.slug}">${label(next)} →</a>` : ""}</div>`;
-    } else if (hsh.startsWith("lab/") && LABS[hsh.slice(4)]) {
+      html = `<article class="doc">${pg.html}</article><div class="pager">${prev ? `<a href="#${hid(prev)}">← ${label(prev)}</a>` : "<span></span>"}${next ? `<a href="#${hid(next)}">${label(next)} →</a>` : ""}</div>`;
+    } else if (hsh.startsWith("lab-") && LABS[hsh.slice(4)]) {
       key = hsh; const L = LABS[hsh.slice(4)];
       html = `<article class="doc"><h1>${L.title}</h1><p>${L.intro}</p>${L.widgets.map(([n, o]) => mnt(n, o)).join("")}</article>`;
     } else html = home();

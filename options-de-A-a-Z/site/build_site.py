@@ -109,7 +109,7 @@ def build():
             return m.group(0)
         body = re.sub(r'<p><img src="figures/([0-9a-z_]+)\.png"[^>]*/?></p>', fig, body)
         # liens entre modules
-        body = re.sub(r'href="(?:\.\./cours/|cours/)?([0-9]{2}_[a-z_]+|formulaire|glossaire)\.md"', lambda m: f'href="#/m/{m.group(1)}"', body)
+        body = re.sub(r'href="(?:\.\./cours/|cours/)?([0-9]{2}_[a-z_]+|formulaire|glossaire)\.md"', lambda m: f'href="#m-{m.group(1).replace("_", "-")}"', body)
         body = re.sub(r'href="\.\./(optionslab|examples|figures|tests)/', r'href="https://github.com/samuelsa34-hub/northstar-quant-lab/tree/main/options-de-A-a-Z/\1/', body)
         # insertion en fin de section h2
         parts = re.split(r'(?=<h2 )', body)

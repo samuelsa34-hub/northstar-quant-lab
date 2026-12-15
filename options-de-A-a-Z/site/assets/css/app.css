@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --navy: #0b1f33; --ink: #14202e; --mute: #5b6b7c; --line: #dfe4ea; --tint: #f3f6f9; --amber: #f2a600;
   --green: #00a07e; --red: #e04848; --blue: #257de0; --bg: #ffffff; --nav-w: 290px; --top-h: 56px;
   font-size: 16px;
