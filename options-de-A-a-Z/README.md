@@ -4,7 +4,7 @@ Cours complet et librairie Python pour maîtriser les options : du payoff d'un c
 
 | | |
 |---|---|
-| 🌐 **Version HTML interactive** (55 laboratoires, formules et graphiques interactifs) | [`site/`](site/) — en ligne : https://samuelsa34-hub.github.io/northstar-quant-lab/ |
+| 🌐 **Version HTML interactive** (68 laboratoires, formules et graphiques interactifs) | [`site/`](site/) — en ligne : https://samuelsa34-hub.github.io/northstar-quant-lab/ |
 | 📘 **Cours** (18 modules + formulaire + glossaire) | [`cours/`](cours/) |
 | 📄 **PDF complet** | [`pdf/Options_de_A_a_Z.pdf`](pdf/Options_de_A_a_Z.pdf) |
 | 📊 **Slides PowerPoint** | [`slides/Options_de_A_a_Z.pptx`](slides/Options_de_A_a_Z.pptx) |
@@ -35,11 +35,19 @@ Cours complet et librairie Python pour maîtriser les options : du payoff d'un c
 | 15 | [Modèles avancés](cours/15_modeles_avances.md) | Dupire, Heston, Merton, SABR, Bachelier |
 | 16 | [Risk management d'un desk](cours/16_risk_management_desk.md) | Grecques de book, matrices de scénarios, VaR/ES, limites |
 | 17 | [60 questions d'entretien](cours/17_questions_entretien.md) | Préparer un entretien Front Office |
+| 18 | [Options listées en pratique](cours/18_options_listees_pratique.md) | Eurex (OESX, OGBL), fiches contrat, exercice et assignation, marges SPAN et Prisma, market making |
+| 19 | [Backtests de stratégies](cours/19_backtests_strategies.md) | Put-write, buy-write, collar, strangle : méthode, biais, résultats, indices Cboe |
+| 20 | [Options de taux](cours/20_options_de_taux.md) | Bachelier, caps/floors, swaptions, options sur futures Euribor/SOFR et Bund |
+| 21 | [Options de change](cours/21_options_de_change.md) | Conventions de delta, ATM DNS, RR/BF, vanna-volga |
+| 22 | [Dividendes et repo](cours/22_dividendes_repo.md) | Dividendes discrets, exercice anticipé, dividende implicite, coût d'emprunt |
+| 23 | [Matières premières](cours/23_matieres_premieres.md) | Courbes forward, Samuelson, Kirk, options asiatiques (APO) |
+| 24 | [Sujets avancés](cours/24_sujets_avances.md) | Convertibles, SLV, couverture vanna-volga, attribution du skew, CVA |
+| 25 | [24 exercices corrigés](cours/25_exercices_corriges.md) | Du niveau ★ au ★★★★, indices puis solutions |
 | — | [Formulaire](cours/formulaire.md) · [Glossaire FR-EN](cours/glossaire.md) | Tout sur une page |
 
 ## Version interactive
 
-Le dossier [`site/`](site/) contient tout le cours en HTML, avec **55 laboratoires interactifs** : chaque formule se calcule avec tes valeurs, chaque graphique réagit, chaque étude de cas se rejoue. Exemples : appliquer « taux +5 points », « taux −5 points » ou « taux +10 % relatif » à n'importe quelle option et voir le P&L décomposé grecque par grecque ; construire et inverser (long ↔ short) n'importe quelle stratégie ; rejouer un delta-hedge jour par jour ; stresser un book.
+Le dossier [`site/`](site/) contient tout le cours en HTML, avec **68 laboratoires interactifs** : chaque formule se calcule avec tes valeurs, chaque graphique réagit, chaque étude de cas se rejoue. Exemples : appliquer « taux +5 points », « taux −5 points » ou « taux +10 % relatif » à n'importe quelle option et voir le P&L décomposé grecque par grecque ; construire et inverser (long ↔ short) n'importe quelle stratégie ; rejouer un delta-hedge jour par jour ; stresser un book ; calculer une marge SPAN ; backtester des stratégies (marché simulé ou ton propre CSV) ; pricer caps, swaptions et smiles FX ; s'entraîner sur des exercices tirés au hasard.
 
 - En ligne (GitHub Pages) : https://samuelsa34-hub.github.io/northstar-quant-lab/
 - Hors ligne : ouvrir `site/index.html` dans un navigateur (aucune connexion requise, toutes les librairies sont incluses).
@@ -49,7 +57,8 @@ Le dossier [`site/`](site/) contient tout le cours en HTML, avec **55 laboratoir
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                       # 22 tests
+python -m pytest -q                       # 33 tests
+python examples/numeric_examples_ext.py   # chiffres des modules 18 à 25
 python examples/numeric_examples.py       # tous les chiffres du cours
 python examples/delta_hedge_walkthrough.py
 python examples/generate_figures.py
@@ -65,6 +74,8 @@ CATALOG["jade_lizard"](S0=100, w=0.05, T=0.25).summary()
 ```
 
 ## Ce que contient `optionslab`
+
+- **Marchés (modules 18-25)** : `rates` (Bachelier, caplets, swaptions, options sur futures de taux), `fx` (conventions de delta, ATM DNS, vanna-volga), `dividends` (arbre CRR à dividendes discrets, dividende implicite), `commodities` (Kirk, Samuelson, APO), `margin` (SPAN, marge type Prisma), `backtest` (marché simulé, import CSV, métriques), `advanced` (convertibles, CVA, SLV, attribution du skew).
 
 - **Pricing** : Black-Scholes-Merton (dividendes), Black-76, Garman-Kohlhagen, CRR et trinomial (américaines), Monte-Carlo (antithétiques, variables de contrôle, Cholesky, Longstaff-Schwartz), Crank-Nicolson.
 - **Grecques** : delta, gamma, vega, theta, rho, vanna, volga, charm, speed, cash/dollar gamma, grecques numériques.

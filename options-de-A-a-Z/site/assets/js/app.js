@@ -7,6 +7,9 @@
     labo: { title: "Labo de scénarios", intro: "Taux, vol, spot, dividendes, temps : applique n'importe quel choc à n'importe quelle option, ajoute tes propres scénarios, et vois l'explication grecque par grecque.", widgets: [["scenario-lab", {}], ["bs-steps", {}], ["greeks-live", {}]] },
     strategies: { title: "Constructeur de stratégies", intro: "Toutes les stratégies du cours (classiques et rares), en version long ou short, entièrement modifiables.", widgets: [["strategy-builder", { preset: "iron_condor_short" }]] },
     couverture: { title: "Simulateurs de couverture", intro: "Delta-hedging, gamma contre theta, couverture jour par jour.", widgets: [["hedge-walk", {}], ["hedge-sim", {}], ["gamma-theta", {}]] },
+    marches: { title: "Marchés : listé, taux, change, commodities", intro: "Ticket d'ordre et marge sur Eurex, options de taux, conventions FX, matières premières.", widgets: [["listed-ticket", {}], ["span-lab", {}], ["rates-lab", {}], ["fx-lab", {}], ["commodity-lab", {}]] },
+    backtest: { title: "Backtester", intro: "Teste les stratégies d'options systématiques sur un marché simulé ou sur ton propre fichier CSV.", widgets: [["backtest-lab", {}]] },
+    entrainement: { title: "Entraînement", intro: "Questions tirées au hasard, une à la fois, avec indice puis solution.", widgets: [["trainer", {}], ["quiz", {}]] },
     desk: { title: "Book et risk management", intro: "Compose ton book d'options et stresse-le.", widgets: [["book-risk", {}], ["varswap-lab", {}]] },
   };
   const nav = document.getElementById("nav"), main = document.getElementById("main");
@@ -38,7 +41,7 @@
     const cards = pages.map((p) => `<a class="card" href="#${hid(p)}"><span class="num">${(p.slug.match(/^(\d+)/) || [, "★"])[1]}</span><b>${label(p)}</b><span class="cnt">${(p.html.match(/class="wmount"/g) || []).length} labo(s) interactif(s)</span></a>`).join("");
     return `<section class="hero"><div class="kicker">Cours interactif · Samuel SAINT-AIMÉ</div><h1>Options de A à Z</h1>
       <p>Devenir très bon en options, comme un trader. Chaque formule se calcule avec tes chiffres, chaque graphique réagit, chaque étude de cas se rejoue : <b>change les taux, la vol, le spot ou la maturité et regarde ton option réagir</b>.</p>
-      <div class="hero-links"><a class="btn" href="#lab-labo">Labo de scénarios</a><a class="btn" href="#lab-strategies">Stratégies</a><a class="btn" href="#lab-couverture">Delta-hedging</a><a class="btn" href="#m-11-etudes-de-cas">Études de cas</a></div></section>
+      <div class="hero-links"><a class="btn" href="#lab-labo">Labo de scénarios</a><a class="btn" href="#lab-strategies">Stratégies</a><a class="btn" href="#lab-couverture">Delta-hedging</a><a class="btn" href="#m-11-etudes-de-cas">Études de cas</a><a class="btn" href="#lab-backtest">Backtester</a><a class="btn" href="#lab-entrainement">Entraînement</a></div></section>
       <h2>Essaie tout de suite : « les taux montent de 5 points, que devient mon option ? »</h2>${mnt("scenario-lab", { qty: 100 })}
       <h2>Les modules</h2><div class="cards">${cards}</div>`;
   }

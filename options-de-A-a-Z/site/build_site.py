@@ -73,9 +73,21 @@ SECTIONS = [
     ("15_", "3. Volatilité stochastique", "models-smile", {"m": "heston"}),
     ("15_", "4. Sauts", "models-smile", {"m": "merton"}),
     ("15_", "5. SABR", "models-smile", {"m": "sabr"}),
+    ("18_", "2. Lire une fiche", "listed-ticket", {}),
+    ("18_", "6. Les marges", "span-lab", {}),
+    ("19_", "4. Résultats sur marché simulé", "backtest-lab", {}),
+    ("20_", "4. Swaptions", "rates-lab", {}),
+    ("20_", "5. Options sur futures de taux courts", "rates-lab", {"prod": "fut"}),
+    ("21_", "5. Vanna-volga", "fx-lab", {}),
+    ("22_", "4. L'exercice anticipé", "dividend-lab", {}),
+    ("23_", "4. Options sur spread", "commodity-lab", {}),
+    ("24_", "1. Obligations convertibles", "convertible-lab", {}),
+    ("24_", "2. Attribution du P&L", "skew-attrib", {}),
+    ("24_", "5. CVA", "cva-lab", {}),
 ]
 TOP = {  # widget inséré juste après le titre du module
-    "17_": [("quiz", {})],
+    "17_": [("quiz", {}), ("trainer", {})],
+    "25_": [("trainer", {})],
     "formulaire": [("scenario-lab", {"title": "Calculateur universel : applique n'importe quel choc à n'importe quelle option"})],
 }
 

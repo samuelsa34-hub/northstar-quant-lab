@@ -406,11 +406,46 @@ table(s, [
   ["Var swap au-dessus de la vol ATM ?", "Puts OTM pondérés en 1/K²"],
 ], 0.6, 1.35, 12.1, [5.6, 6.5], 14, true);
 
+
+// =============== Section 10 : marchés et pratique ===============
+sec("Marchés, pratique et sujets avancés", "Options listées, backtests, taux, change, dividendes, matières premières, convertibles, CVA");
+
+s = content("Options listées : du ticket à la marge", "OESX : 10 € par point, règlement sur la moyenne 11h50-12h00 CET. La chambre appelle une marge calculée sur des scénarios.");
+stat(s, 0.7, 1.4, 2.9, "101,02", "Put OESX 4800, spot 5000, 3 mois, vol 20 % (points)");
+stat(s, 3.7, 1.4, 2.9, "10 €", "Valeur d'un point d'indice par contrat", HEX.blue);
+stat(s, 6.7, 1.4, 2.9, "35,1 k€", "Marge SPAN de 10 puts vendus (35 119 €, balayage ±12 %)", HEX.red);
+stat(s, 9.7, 1.4, 2.9, "14,0 k€", "Même position en put spread 4800/4500 (14 042 €)", HEX.green);
+table(s, [["Notion", "À retenir"], ["Exercice / assignation", "Américaines : assignation possible chaque soir ; pin risk à l'échéance"], ["Futures-style (OGBL)", "Prime non payée d'avance, appels de marge quotidiens, pas d'intérêt à exercer tôt"], ["Prisma (Eurex)", "Simulation historique filtrée + stress, par groupe de liquidation"], ["Combos", "Spreads, straddles et cotations « vs future » s'exécutent en un seul ordre"]], 0.7, 3.6, 12, [3.6, 8.4], 14, true);
+
+s = content("Backtests : ce que disent les stratégies systématiques", "Marché simulé (20 tirages de 15 ans), prime de risque de vol 3,5 pts. Les indices Cboe réels (PUT, BXM) montrent le même profil.");
+table(s, [["Stratégie", "CAGR", "Vol", "Rdt / vol", "Max DD", "Asymétrie"], ["Indice seul", "4,9 %", "17,9 %", "0,29", "−51,1 %", "−0,33"], ["Put-write / covered call ATM", "7,3 %", "11,4 %", "0,68", "−33,3 %", "−0,81"], ["Indice + put 95 %", "3,7 %", "13,2 %", "0,29", "−43,5 %", "+0,07"], ["Collar 95/105", "6,9 %", "9,9 %", "0,70", "−27,2 %", "−0,12"], ["Short strangle couvert", "3,7 %", "4,9 %", "0,84", "−15,3 %", "−2,37"]], 0.6, 1.35, 7.6, [2.6, 0.9, 0.9, 1.0, 1.0, 1.2], 13, true);
+card(s, 8.5, 1.35, 4.2, 5.2, "Comment lire", "Vendre des options améliore le rendement par unité de risque tant que la vol implicite est plus chère que la vol réalisée.\n\nLe prix à payer : une asymétrie négative et des pertes concentrées dans les krachs.\n\nRègle d'honnêteté : marché simulé = mécanismes, pas prédiction. Le labo accepte ton propre CSV.", { size: 14 });
+
+s = content("Options de taux : caplets, swaptions, futures", "Le marché cote en vol normale (bp) parce que les taux peuvent être proches de zéro ou négatifs.");
+formula(s, 0.6, 1.35, 12.1, 0.9, "C = A · [ (F − K) N(d) + σN √T n(d) ],   d = (F − K) / (σN √T)", 22);
+stat(s, 0.7, 2.6, 3.8, "165 162 €", "Swaption payeuse 1y5y ATM, 10 M€, 90 bp, annuité 4,6");
+stat(s, 4.8, 2.6, 3.8, "0,4·σ√T", "Approximation de tête ATM (× annuité × nominal)", HEX.blue);
+stat(s, 8.9, 2.6, 3.8, "Call = floor", "Call sur future Euribor/SOFR (cote 100 − taux)", HEX.green);
+bullets(s, ["Caplet : option sur un taux forward, payée en fin de période (τ·DF)", "Swaption : option sur un taux de swap, numéraire = annuité", "Bund (OGBL) : américaine mais futures-style, donc jamais exercée tôt"], 0.7, 4.9, 12, 1.6, 15);
+
+s = content("Change : conventions et smile en trois cotations", "ATM, risk reversal et butterfly 25 delta suffisent pour reconstruire tout le smile (vanna-volga).");
+formula(s, 0.6, 1.35, 12.1, 0.9, "σ25C = ATM + BF + RR/2      σ25P = ATM + BF − RR/2", 22);
+table(s, [["Convention", "Quand", "Effet"], ["Delta spot", "Paires G10, échéances courtes", "e^{−rf T} N(d1)"], ["Delta forward", "Échéances longues", "N(d1)"], ["Prime ajustée", "Prime payée en devise étrangère (USDJPY…)", "Delta plus petit, strike call plus bas"], ["ATM delta neutre (DNS)", "Standard interbancaire", "K = F · e^{σ²T/2}"]], 0.6, 2.5, 7.6, [2.2, 3.0, 2.4], 13, true);
+card(s, 8.5, 2.5, 4.2, 4.0, "Exemple EURUSD 6 mois", "ATM 8 %, RR −1,2, BF 0,35\nPut 25Δ : 8,95 % · K 1,0480\nATM DNS : 8,00 % · K 1,0926\nCall 25Δ : 7,75 % · K 1,1314\n(prime ajustée : 1,1314 → strike call plus bas)", { size: 14 });
+
+s = content("Dividendes, matières premières et sujets avancés", "Trois familles de risques qu'on oublie dans Black-Scholes.");
+card(s, 0.6, 1.35, 3.9, 5.2, "Dividendes et repo", "Dividende discret : on retire sa valeur actuelle du spot.\nCall américain : exercer la veille si D > K(1 − e^{−rδt}).\nDividende implicite : S − Ke^{−rT} − (C − P).\nCoût d'emprunt : baisse le forward comme un dividende.", { size: 14 });
+card(s, 4.72, 1.35, 3.9, 5.2, "Matières premières", "Courbe en contango ou backwardation (rendement d'opportunité).\nKirk : option sur spread (crack, spark), prix ↓ quand la corrélation ↑.\nSamuelson : la vol monte quand l'échéance approche.\nAPO (asiatique) : ≈ 38 % moins chère que la vanille.", { size: 14 });
+card(s, 8.85, 1.35, 3.85, 5.2, "Sujets avancés", "Convertible : max(plancher, parité) + option, risque crédit (Tsiveriotis-Fernandes).\nSLV : vol locale × stochastique, calibrée par particules.\nAttribution du skew : sticky strike vs moneyness.\nCVA ≈ (1 − R)·V₀·(1 − e^{−hT}).", { size: 14 });
+
+s = content("S'entraîner : 24 exercices corrigés et un entraîneur", "Module 25 : du niveau ★ au ★★★★. Chaque exercice a un indice puis une solution détaillée ; le site tire des chiffres au hasard.");
+table(s, [["Niveau", "Exemples"], ["★ Bases", "P&L à l'échéance, parité call-put, règle des 16"], ["★★ Pricing et grecques", "Call ATM de tête, nombre d'actions pour couvrir, effet d'un vega"], ["★★★ Desk", "P&L gamma/theta d'une journée, vol d'événement, vega × (σr − σi)"], ["★★★★ Exotiques et marchés", "Parité des barrières, pivots FX, variance swap, swaption de tête"]], 0.6, 1.35, 12.1, [3.4, 8.7], 15, true);
+
 // =============== Fin ===============
 pres.addSection({ title: "Conclusion" });
 s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Conclusion" });
 s.addText("Tout est dans le dépôt", { placeholder: "title" });
-s.addText("cours/ : 18 modules + formulaire + glossaire · pdf/ : le cours complet (108 pages)\noptionslab/ : la librairie Python testée · examples/ : tous les chiffres et les figures", { placeholder: "body" });
+s.addText("cours/ : 26 modules + formulaire + glossaire · pdf/ : le cours complet\nsite/ : la version interactive (68 laboratoires)\noptionslab/ : la librairie Python testée · examples/ : tous les chiffres et les figures", { placeholder: "body" });
 s.addText("Hull · Bouzoubaa & Osseiran · Kakushadze & Serur", { x: 0.8, y: 6.4, w: 11, h: 0.5, fontSize: 16, color: HEX.white, margin: 0, isTextBox: true });
 
 (async () => {
