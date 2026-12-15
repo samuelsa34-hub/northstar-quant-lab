@@ -14,3 +14,9 @@ Les documents initiaux sont générés en PDF/PPTX par scripts/build_docs.py et 
 - [Protocole recherche](RESEARCH_PROTOCOL.md)
 
 - [Guide multi-agents de A à Z](08-multiagent-master-guide.md)
+
+## NORTHSTAR ACADEMY
+
+- [Parcours complet A à Z](academy/README.md)
+- [Atlas des modèles et stratégies](academy/10-atlas.md)
+- [Ateliers corrigés](academy/08-workshops.md)
