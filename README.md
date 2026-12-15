@@ -4,6 +4,12 @@ Laboratoire pédagogique de recherche systématique US equities et options. **Pr
 
 **[Commencer ici : NORTHSTAR ACADEMY — parcours A à Z](docs/academy/README.md)** · [Atlas des modèles](docs/academy/10-atlas.md) · [Exercices corrigés](docs/academy/08-workshops.md)
 
+## Architecture visuelle
+
+[Consulter l’atlas technique complet](docs/diagrams/README.md)
+
+![Architecture NORTHSTAR](docs/diagrams/01-system.svg)
+
 ## Démarrage (Mac, Linux)
 ```bash
 python3 -m venv .venv

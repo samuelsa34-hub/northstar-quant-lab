@@ -20,3 +20,5 @@ Les documents initiaux sont générés en PDF/PPTX par scripts/build_docs.py et 
 - [Parcours complet A à Z](academy/README.md)
 - [Atlas des modèles et stratégies](academy/10-atlas.md)
 - [Ateliers corrigés](academy/08-workshops.md)
+
+- [Atlas technique : schémas d'architecture, agents, plateformes et risque](diagrams/README.md)
