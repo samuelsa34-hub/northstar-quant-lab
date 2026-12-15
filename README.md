@@ -2,7 +2,7 @@
 
 Laboratoire pédagogique de recherche systématique US equities et options. **Prototype de recherche, données synthétiques par défaut, aucun ordre réel.** Les paramètres ne sont pas des recommandations d'investissement.
 
-**[Commencer ici : NORTHSTAR ACADEMY — parcours A à Z](docs/academy/README.md)** · [Atlas des modèles](docs/academy/10-atlas.md) · [Exercices corrigés](docs/academy/08-workshops.md)
+**[Commencer ici : NORTHSTAR ACADEMY — parcours A à Z](docs/academy/README.md)** · **[Nouveau : Options de A à Z — cours complet, PDF, slides et librairie Python](options-de-A-a-Z/README.md)** · [Atlas des modèles](docs/academy/10-atlas.md) · [Exercices corrigés](docs/academy/08-workshops.md)
 
 ## Architecture visuelle
 
