@@ -43,14 +43,22 @@
       <h2>Les modules</h2><div class="cards">${cards}</div>`;
   }
   function route() {
-    const hsh = decodeURIComponent(location.hash.replace(/^#\/?/, "")).replace(/^m\//, "m-").replace(/^lab\//, "lab-");
+    let fragment = location.hash.replace(/^#\/?/, "");
+    try {
+      fragment = decodeURIComponent(fragment);
+    } catch (error) {
+      // A broken shared link should still show the course and its navigation.
+      if (!(error instanceof URIError)) throw error;
+      fragment = "";
+    }
+    const hsh = fragment.replace(/^m\//, "m-").replace(/^lab\//, "lab-");
     let html = "", key = "home", idx = -1;
     const pg = byHid[hsh] || byHid["m-" + hsh.replace(/^m-/, "").replace(/_/g, "-")];
     if (pg && hsh.startsWith("m")) {
       key = hid(pg); idx = pages.indexOf(pg);
       const prev = pages[idx - 1], next = pages[idx + 1];
       html = `<article class="doc">${pg.html}</article><div class="pager">${prev ? `<a href="#${hid(prev)}">← ${label(prev)}</a>` : "<span></span>"}${next ? `<a href="#${hid(next)}">${label(next)} →</a>` : ""}</div>`;
-    } else if (hsh.startsWith("lab-") && LABS[hsh.slice(4)]) {
+    } else if (hsh.startsWith("lab-") && Object.prototype.hasOwnProperty.call(LABS, hsh.slice(4))) {
       key = hsh; const L = LABS[hsh.slice(4)];
       html = `<article class="doc"><h1>${L.title}</h1><p>${L.intro}</p>${L.widgets.map(([n, o]) => mnt(n, o)).join("")}</article>`;
     } else html = home();
