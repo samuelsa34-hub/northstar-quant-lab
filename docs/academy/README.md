@@ -52,3 +52,8 @@ flowchart TD
 Sources de référence : [Kakushadze et Serur, 151 Trading Strategies](https://ssrn.com/abstract=3247865), John C. Hull, *Options, Futures, and Other Derivatives*, et les articles cités dans [ADVANCED_MATH](../ADVANCED_MATH.md). Les explications, schémas et exercices sont originaux; aucun livre n'est redistribué.
 
 Commence par [00 — Démarrage](00-start.md). Pour le PDF et les présentations générés par CI, consulte [Actions](https://github.com/samuelsa34-hub/northstar-quant-lab/actions).
+
+## Extension macro et microéconomie
+
+- [20 stratégies rares et leur contexte économique](11-rare-macro-micro.md)
+- [Laboratoire Fed, CPI, earnings : étude événementielle](12-event-lab.md)
