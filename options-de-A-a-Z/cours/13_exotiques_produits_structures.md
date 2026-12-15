@@ -27,6 +27,7 @@ Avec un skew négatif (−15 points par unité de log-strike), la digitale passe
 
 ### Risques
 ![Digitale](../figures/13_digitale.png)
+
 À l'approche de l'échéance, le delta devient infini au strike : impossible à couvrir. Les desks **surcouvrent** en bookant un call spread (ex. 99/100) : ils paient un peu plus mais le risque est borné (*digital overhedge*).
 
 ## 2. Barrières
@@ -52,6 +53,7 @@ Les contrats observent souvent la barrière à la clôture quotidienne. Correcti
 
 ### Risques (Bouzoubaa ch. 10)
 ![Barrières](../figures/12_barrieres.png)
+
 - **Up-and-out call** : près de la barrière, le prix chute vers 0 → **delta négatif** et **gamma très négatif**. Un vendeur doit vendre massivement quand le spot approche de $H$.
 - **Down-and-in put** (dans les autocalls) : delta > 1 en valeur absolue juste au-dessus de la barrière, saut de delta à l'activation (voir étude de cas 11, module 11).
 - **Vega ambigu** : une barrière knock-out peut avoir un vega **négatif** (plus de vol = plus de chances d'être désactivé).

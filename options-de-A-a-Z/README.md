@@ -4,6 +4,7 @@ Cours complet et librairie Python pour maîtriser les options : du payoff d'un c
 
 | | |
 |---|---|
+| 🌐 **Version HTML interactive** (55 laboratoires, formules et graphiques interactifs) | [`site/`](site/) — en ligne : https://samuelsa34-hub.github.io/northstar-quant-lab/ |
 | 📘 **Cours** (18 modules + formulaire + glossaire) | [`cours/`](cours/) |
 | 📄 **PDF complet** | [`pdf/Options_de_A_a_Z.pdf`](pdf/Options_de_A_a_Z.pdf) |
 | 📊 **Slides PowerPoint** | [`slides/Options_de_A_a_Z.pptx`](slides/Options_de_A_a_Z.pptx) |
@@ -35,6 +36,14 @@ Cours complet et librairie Python pour maîtriser les options : du payoff d'un c
 | 16 | [Risk management d'un desk](cours/16_risk_management_desk.md) | Grecques de book, matrices de scénarios, VaR/ES, limites |
 | 17 | [60 questions d'entretien](cours/17_questions_entretien.md) | Préparer un entretien Front Office |
 | — | [Formulaire](cours/formulaire.md) · [Glossaire FR-EN](cours/glossaire.md) | Tout sur une page |
+
+## Version interactive
+
+Le dossier [`site/`](site/) contient tout le cours en HTML, avec **55 laboratoires interactifs** : chaque formule se calcule avec tes valeurs, chaque graphique réagit, chaque étude de cas se rejoue. Exemples : appliquer « taux +5 points », « taux −5 points » ou « taux +10 % relatif » à n'importe quelle option et voir le P&L décomposé grecque par grecque ; construire et inverser (long ↔ short) n'importe quelle stratégie ; rejouer un delta-hedge jour par jour ; stresser un book.
+
+- En ligne (GitHub Pages) : https://samuelsa34-hub.github.io/northstar-quant-lab/
+- Hors ligne : ouvrir `site/index.html` dans un navigateur (aucune connexion requise, toutes les librairies sont incluses).
+- Reconstruire après modification du cours : `python site/build_site.py` (nécessite pandoc).
 
 ## Démarrage rapide
 
